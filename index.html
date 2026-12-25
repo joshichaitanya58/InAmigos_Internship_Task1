@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InAmigos Foundation — Uniting Minds for Lasting Change</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="shortcut icon" href="favicon.ico">
+
+    <!-- Editorial Google Fonts: Fraunces (Display Serif) & Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Keep the theme configuration in this page so the site needs only three local files. -->
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                colors: {
+                    cream: '#FAF6F0', sand: '#EFE8DC',
+                    forest: { DEFAULT: '#102A22', mid: '#193D32', deep: '#081712' },
+                    terracotta: { DEFAULT: '#D95B38', dark: '#A83F22' },
+                    marigold: { DEFAULT: '#E8A838', light: '#F7D286' },
+                    charcoal: '#1A1D1B'
+                },
+                fontFamily: { serif: ['Fraunces', 'Georgia', 'serif'], sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] }
+            } }
+        };
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-cream">
+
+    <!-- Subtle Organic Paper Grain Overlay -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- ==================== 1. STICKY FROSTED-CREAM NAVIGATION ==================== -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-forest/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Official Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-white border-2 border-forest flex items-center justify-center p-0.5 shadow-[3px_3px_0_#D95B38] group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] group-hover:shadow-[4px_4px_0_#D95B38] transition-all overflow-hidden">
+                        <img src="logo.webp" alt="InAmigos Foundation logo" class="w-full h-full object-contain rounded-lg">
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl text-forest tracking-tight block leading-none">InAmigos</span>
+                        <span class="text-[11px] font-semibold text-terracotta tracking-[0.18em] uppercase">Foundation</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#about" class="text-sm font-semibold text-charcoal/80 hover:text-terracotta transition-colors">About</a>
+                    <a href="#initiatives" class="text-sm font-semibold text-charcoal/80 hover:text-terracotta transition-colors">Initiatives</a>
+                    <a href="#impact" class="text-sm font-semibold text-charcoal/80 hover:text-terracotta transition-colors">Impact</a>
+                    <a href="#stories" class="text-sm font-semibold text-charcoal/80 hover:text-terracotta transition-colors">Field Stories</a>
+                    <a href="#join" class="text-sm font-semibold text-charcoal/80 hover:text-terracotta transition-colors">Join Us</a>
+                </nav>
+
+                <!-- Desktop 3D CTA Button -->
+                <div class="hidden lg:block">
+                    <a href="#join" class="btn-3d-terracotta btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold">
+                        Join the Movement
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobile-menu-btn" aria-label="Toggle navigation" class="lg:hidden p-2.5 rounded-xl border border-forest/20 text-forest hover:bg-sand transition">
+                    <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-b border-forest/15 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-forest hover:bg-sand">About</a>
+            <a href="#initiatives" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-forest hover:bg-sand">Initiatives</a>
+            <a href="#impact" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-forest hover:bg-sand">Impact</a>
+            <a href="#stories" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-forest hover:bg-sand">Field Stories</a>
+            <a href="#join" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-forest hover:bg-sand">Join Us</a>
+            <a href="#join" class="mobile-nav-link btn-3d-terracotta block text-center mt-3 px-4 py-3 rounded-xl font-bold">Join the Movement</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. 3D LAYERED HERO SECTION WITH MOUSE PARALLAX ==================== -->
+    <section id="home" class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden border-b border-forest/10">
+<canvas id="globe" aria-hidden="true"></canvas>
+        <!-- Subtle decorative organic shapes -->
+        <div class="absolute top-0 right-0 w-[520px] h-[520px] bg-marigold/10 rounded-full blur-3xl -translate-y-1/3 translate-x-1/4 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-forest/5 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+                <!-- LEFT: Editorial Typography & Tactile 3D Buttons -->
+                <div class="lg:col-span-6 space-y-7">
+                    <!-- Live Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-sand border border-forest/15 text-xs sm:text-sm font-semibold text-forest">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-terracotta opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-terracotta"></span>
+                        </span>
+                        Section 8 Non-Profit &bull; Est. Sept 2020 &bull; 28 States
+                    </div>
+
+                    <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-[3.75rem] text-forest leading-[1.08] tracking-tight">
+                        Uniting Minds for <span class="italic text-terracotta underline decoration-marigold/60 decoration-4 underline-offset-8">Lasting</span> Change.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-xl">
+                        Born in Chhattisgarh and powered by youth across 28 Indian states, <strong>InAmigos Foundation</strong> turns grassroots compassion into measurable action—from child education and women's empowerment to animal care and 20,000+ trees planted.
+                    </p>
+
+                    <!-- Tactile 3D Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#join" class="btn-3d-forest btn-shine inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl font-bold text-base">
+                            Join the Movement
+                            <svg class="w-5 h-5 text-marigold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                        <a href="#initiatives" class="btn-3d-outline inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-bold text-base">
+                            Explore Projects
+                        </a>
+                    </div>
+
+                    <!-- Trust Credentials Strip -->
+                    <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-forest/70 border-t border-forest/10">
+                        <span>80G &amp; 12A Certified</span>
+                        <span class="text-marigold">&bull;</span>
+                        <span>ISO 9001:2015</span>
+                        <span class="text-marigold">&bull;</span>
+                        <span>NITI Aayog CSR-1</span>
+                        <span class="text-marigold">&bull;</span>
+                        <span class="text-terracotta">#InAmigos</span>
+                    </div>
+                </div>
+
+                <!-- RIGHT: 3D Stacked Collage with Mouse Parallax -->
+                <div id="hero-parallax-container" class="lg:col-span-6 hero-3d-stage relative min-h-[420px] sm:min-h-[500px] flex items-center justify-center">
+                    <!-- Main Center Card (Education) -->
+                    <div class="hero-layer relative z-20 w-[78%] sm:w-[72%] aspect-[4/5] rounded-2xl overflow-hidden border-2 border-forest shadow-[12px_14px_0_#102A22] bg-forest"
+                         data-depth="18">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80"
+                             alt="Children learning under Project BachpanShala"
+                             onerror="this.src='https://placehold.co/800x1000/102A22/FAF6F0?text=Project+BachpanShala'"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-forest/95 via-forest/60 to-transparent text-cream">
+                            <span class="text-[11px] uppercase tracking-widest text-marigold font-bold">Project BachpanShala</span>
+                            <p class="font-serif text-sm sm:text-base font-semibold">Nurturing young minds across India</p>
+                        </div>
+                    </div>
+
+                    <!-- Secondary Back-Left Card (Tree Plantation) -->
+                    <div class="hero-layer hidden sm:block absolute -left-2 top-6 z-10 w-[44%] aspect-[4/3] rounded-2xl overflow-hidden border-2 border-forest shadow-[8px_8px_0_#E8A838] bg-forest -rotate-6"
+                         data-depth="32">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=700&q=80"
+                             alt="Tree plantation under Project Prakriti"
+                             onerror="this.src='https://placehold.co/600x450/193D32/FAF6F0?text=Project+Prakriti'"
+                             class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Secondary Front-Right Card (Community Care) -->
+                    <div class="hero-layer hidden sm:block absolute -right-2 bottom-10 z-30 w-[42%] aspect-[4/3] rounded-2xl overflow-hidden border-2 border-forest shadow-[8px_8px_0_#D95B38] bg-forest rotate-3"
+                         data-depth="42">
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=700&q=80"
+                             alt="Community care under Project Sewa"
+                             onerror="this.src='https://placehold.co/600x450/D95B38/FAF6F0?text=Project+Sewa'"
+                             class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Floating 3D Stat Pill 1 (Top Right) -->
+                    <div class="hero-layer absolute top-4 right-2 sm:right-6 z-40 bg-cream border-2 border-forest rounded-2xl px-4 py-3 shadow-[6px_6px_0_#102A22]"
+                         data-depth="55">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-marigold/25 text-forest flex items-center justify-center font-serif font-bold text-lg">
+                                50k+
+                            </div>
+                            <div>
+                                <div class="font-serif font-bold text-sm text-forest leading-tight">50,000+ Lives</div>
+                                <div class="text-[11px] font-semibold text-charcoal/60">Touched Across India</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating 3D Stat Pill 2 (Bottom Left) -->
+                    <div class="hero-layer absolute bottom-2 left-2 sm:left-4 z-40 bg-forest text-cream border-2 border-marigold rounded-full px-5 py-2.5 shadow-[6px_6px_0_#D95B38]"
+                         data-depth="48">
+                        <span class="text-xs sm:text-sm font-bold tracking-wide text-marigold">#InAmigos</span>
+                        <span class="text-xs text-cream/80 ml-1.5">&bull; 20,000+ Trees</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT SECTION (EDITORIAL MAGAZINE LAYOUT) ==================== -->
+    <section id="about" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+                <!-- Left Editorial Column -->
+                <div class="lg:col-span-5">
+                    <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-terracotta mb-3">Our Story &bull; Est. Sept 2020</span>
+                    <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[2.75rem] text-forest leading-[1.12] mb-6">
+                        Grassroots Compassion, Built for Real Impact.
+                    </h2>
+                    <div class="w-20 h-1.5 bg-marigold rounded-full mb-6"></div>
+                    <p class="text-charcoal/80 text-base sm:text-lg leading-relaxed mb-5">
+                        Founded in <strong>September 2020</strong> in Chhattisgarh, <strong>InAmigos Foundation</strong> is a registered Section 8 non-profit organization driven by a simple belief: lasting social change begins when everyday citizens step forward together.
+                    </p>
+                    <p class="text-charcoal/75 text-base leading-relaxed">
+                        What started as a local volunteer circle has grown into a pan-India movement active across <strong>28 Indian states</strong>—bridging gaps in food security, child education, stray animal welfare, women's livelihoods, environmental restoration, and youth skill development.
+                    </p>
+                </div>
+
+                <!-- Right Column: 3D Corner-Lift Mission & Vision Cards -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-7">
+                    <!-- Mission Card -->
+                    <div class="editorial-lift-card bg-sand rounded-2xl p-8 border-2 border-forest">
+                        <div class="w-12 h-12 rounded-xl bg-forest text-marigold flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">01 / Purpose</span>
+                        <h3 class="font-serif font-bold text-2xl text-forest mt-1 mb-3">Our Mission</h3>
+                        <p class="text-charcoal/80 text-sm sm:text-base leading-relaxed">
+                            To mobilize youth, volunteers, and communities into structured grassroots action—delivering nutrition, education, dignity, and sustainable ecological care where it matters most.
+                        </p>
+                    </div>
+
+                    <!-- Vision Card -->
+                    <div class="editorial-lift-card bg-forest text-cream rounded-2xl p-8 border-2 border-forest">
+                        <div class="w-12 h-12 rounded-xl bg-terracotta text-cream flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-marigold">02 / Horizon</span>
+                        <h3 class="font-serif font-bold text-2xl text-cream mt-1 mb-3">Our Vision</h3>
+                        <p class="text-cream/80 text-sm sm:text-base leading-relaxed">
+                            A self-reliant, compassionate, and greener India where every child learns freely, every woman stands independent, and every living being is treated with kindness.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. 6 ONGOING PROJECTS (TRUE 3D TILT CARDS) ==================== -->
+    <section id="initiatives" class="py-20 lg:py-28 bg-sand/60 border-y border-forest/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div class="max-w-2xl">
+                    <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-terracotta mb-2">6 Core Initiatives</span>
+                    <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[2.75rem] text-forest leading-tight">
+                        Ongoing Ground Projects
+                    </h2>
+                </div>
+                <p class="text-charcoal/75 text-sm sm:text-base max-w-md">
+                    Hover over any card to experience its depth, and click to view the full ground impact or volunteer directly.
+                </p>
+            </div>
+
+            <!-- 3D Tilt Project Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cards are dynamically hydrated cleanly via JS for modal sync & 3D tilt -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. 3D ELEVATED IMPACT DASHBOARD ==================== -->
+    <section id="impact" class="py-12 lg:py-16 scroll-mt-24 bg-forest text-cream relative overflow-hidden">
+        <!-- Warm marigold ambient glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-marigold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-9 lg:mb-11 reveal">
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-marigold mb-3">Measured Social Impact</span>
+                <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-cream mb-4">
+                    Numbers That Tell a Human Story
+                </h2>
+                <p class="text-cream/75 text-base sm:text-lg">
+                    Every milestone is built by volunteers, interns, and donors uniting under #InAmigos.
+                </p>
+            </div>
+
+            <!-- 5 Elevated 3D Stat Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 reveal">
+                <div class="impact-3d-card rounded-2xl p-6 text-center">
+                    <div class="font-serif font-extrabold text-3xl sm:text-4xl text-marigold mb-2">
+                        <span class="count-up" data-target="50000" data-suffix="+">0</span>
+                    </div>
+                    <div class="text-sm font-bold text-cream">Beneficiaries</div>
+                    <div class="text-xs text-cream/60 mt-1">Meals, aid &amp; mentorship</div>
+                </div>
+
+                <div class="impact-3d-card rounded-2xl p-6 text-center">
+                    <div class="font-serif font-extrabold text-3xl sm:text-4xl text-marigold mb-2">
+                        <span class="count-up" data-target="28" data-suffix="">0</span>
+                    </div>
+                    <div class="text-sm font-bold text-cream">Indian States</div>
+                    <div class="text-xs text-cream/60 mt-1">Pan-India volunteer reach</div>
+                </div>
+
+                <div class="impact-3d-card rounded-2xl p-6 text-center">
+                    <div class="font-serif font-extrabold text-3xl sm:text-4xl text-marigold mb-2">
+                        <span class="count-up" data-target="20000" data-suffix="+">0</span>
+                    </div>
+                    <div class="text-sm font-bold text-cream">Trees Planted</div>
+                    <div class="text-xs text-cream/60 mt-1">Under Project Prakriti</div>
+                </div>
+
+                <div class="impact-3d-card rounded-2xl p-6 text-center">
+                    <div class="font-serif font-extrabold text-3xl sm:text-4xl text-marigold mb-2">
+                        <span class="count-up" data-target="200" data-suffix="+">0</span>
+                    </div>
+                    <div class="text-sm font-bold text-cream">Active Volunteers</div>
+                    <div class="text-xs text-cream/60 mt-1">On-ground changemakers</div>
+                </div>
+
+                <div class="impact-3d-card rounded-2xl p-6 text-center sm:col-span-2 lg:col-span-1">
+                    <div class="font-serif font-extrabold text-3xl sm:text-4xl text-marigold mb-2">
+                        <span class="count-up" data-target="6" data-suffix="">0</span>
+                    </div>
+                    <div class="text-sm font-bold text-cream">Core Initiatives</div>
+                    <div class="text-xs text-cream/60 mt-1">Holistic social welfare</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. FIELD HIGHLIGHTS / #INAMIGOS COMMUNITY STRIP ==================== -->
+    <section id="stories" class="py-20 lg:py-24 bg-cream border-b border-forest/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-terracotta mb-2">Field Stories &amp; Voices</span>
+                    <h2 class="font-serif font-bold text-3xl sm:text-4xl text-forest">
+                        Inside the <span class="text-terracotta">#InAmigos</span> Community
+                    </h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-full bg-sand border border-forest/15 text-xs font-bold text-forest">#InAmigos</span>
+                    <span class="px-3 py-1.5 rounded-full bg-sand border border-forest/15 text-xs font-bold text-forest">#ProjectPrakriti</span>
+                    <span class="px-3 py-1.5 rounded-full bg-sand border border-forest/15 text-xs font-bold text-forest">#ProjectBachpanShala</span>
+                    <span class="px-3 py-1.5 rounded-full bg-sand border border-forest/15 text-xs font-bold text-forest">#ProjectSewa</span>
+                </div>
+            </div>
+
+            <!-- Horizontal Interactive Cards -->
+            <div class="flex gap-6 overflow-x-auto pb-6 no-scrollbar snap-x snap-mandatory reveal">
+                <!-- Story 1 -->
+                <div class="snap-start shrink-0 w-[300px] sm:w-[340px] bg-sand/70 border-2 border-forest rounded-2xl p-6 shadow-[6px_6px_0_#102A22] hover:-translate-y-1.5 transition-transform">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-forest text-marigold text-xs font-bold">#ProjectPrakriti</span>
+                        <span class="text-xs font-semibold text-charcoal/60">Chhattisgarh Drive</span>
+                    </div>
+                    <p class="font-serif text-lg text-forest leading-snug mb-4">
+                        "Planting 500+ native saplings in a single Sunday morning showed us what united student energy can achieve."
+                    </p>
+                    <div class="text-xs font-bold text-charcoal/70">— Riya Deshmukh, Volunteer Lead</div>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="snap-start shrink-0 w-[300px] sm:w-[340px] bg-sand/70 border-2 border-forest rounded-2xl p-6 shadow-[6px_6px_0_#D95B38] hover:-translate-y-1.5 transition-transform">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-terracotta text-cream text-xs font-bold">#ProjectBachpanShala</span>
+                        <span class="text-xs font-semibold text-charcoal/60">Weekend Classroom</span>
+                    </div>
+                    <p class="font-serif text-lg text-forest leading-snug mb-4">
+                        "Seeing children light up when they receive new notebooks and read their first English story is pure magic."
+                    </p>
+                    <div class="text-xs font-bold text-charcoal/70">— Aarav Kulkarni, Education Mentor</div>
+                </div>
+
+                <!-- Story 3 -->
+                <div class="snap-start shrink-0 w-[300px] sm:w-[340px] bg-sand/70 border-2 border-forest rounded-2xl p-6 shadow-[6px_6px_0_#E8A838] hover:-translate-y-1.5 transition-transform">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-marigold text-forest text-xs font-bold">#ProjectSewa</span>
+                        <span class="text-xs font-semibold text-charcoal/60">Winter Relief</span>
+                    </div>
+                    <p class="font-serif text-lg text-forest leading-snug mb-4">
+                        "Warm meals and winter blankets distributed with dignity—every volunteer leaves with a fuller heart."
+                    </p>
+                    <div class="text-xs font-bold text-charcoal/70">— Sneha Verma, Field Coordinator</div>
+                </div>
+
+                <!-- Story 4 -->
+                <div class="snap-start shrink-0 w-[300px] sm:w-[340px] bg-sand/70 border-2 border-forest rounded-2xl p-6 shadow-[6px_6px_0_#102A22] hover:-translate-y-1.5 transition-transform">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-forest text-cream text-xs font-bold">#InAmigos</span>
+                        <span class="text-xs font-semibold text-charcoal/60">Project Vikas Intern</span>
+                    </div>
+                    <p class="font-serif text-lg text-forest leading-snug mb-4">
+                        "My content &amp; web internship here taught me real skills while spreading awareness for causes that truly matter."
+                    </p>
+                    <div class="text-xs font-bold text-charcoal/70">— Karan Joshi, Remote Intern</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. CALL-TO-ACTION (INTERACTIVE 2-COLUMN 3D CARD) ==================== -->
+    <section id="join" class="py-20 lg:py-28 bg-sand/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-cream border-2 border-forest rounded-3xl shadow-[12px_12px_0_#102A22] overflow-hidden reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+
+                    <!-- Left Column: Ways to Contribute (Clickable Role Tabs) -->
+                    <div class="lg:col-span-5 bg-forest text-cream p-8 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-marigold mb-3">Take Action Today</span>
+                            <h2 class="font-serif font-bold text-3xl sm:text-4xl leading-tight mb-4">
+                                Join the #InAmigos Movement
+                            </h2>
+                            <p class="text-cream/75 text-sm sm:text-base mb-8">
+                                Select how you'd like to contribute—we'll tailor your onboarding to your strengths.
+                            </p>
+
+                            <!-- Role Selector Tabs -->
+                            <div class="space-y-3" id="role-tabs">
+                                <button type="button" data-role="Volunteer on Ground"
+                                        class="role-tab active w-full text-left p-4 rounded-xl border-2 border-marigold bg-forest-mid transition-all">
+                                    <div class="font-bold text-sm text-marigold">01. Volunteer on Ground</div>
+                                    <div class="text-xs text-cream/80 mt-0.5">Join food drives, tree plantations &amp; animal feeding in your city.</div>
+                                </button>
+
+                                <button type="button" data-role="Remote Content/Tech Intern"
+                                        class="role-tab w-full text-left p-4 rounded-xl border-2 border-cream/15 hover:border-marigold/60 bg-forest transition-all">
+                                    <div class="font-bold text-sm text-cream">02. Remote Content / Tech Intern</div>
+                                    <div class="text-xs text-cream/70 mt-0.5">Build awareness webpages, write stories &amp; grow under Project Vikas.</div>
+                                </button>
+
+                                <button type="button" data-role="Donate Supplies/Support"
+                                        class="role-tab w-full text-left p-4 rounded-xl border-2 border-cream/15 hover:border-marigold/60 bg-forest transition-all">
+                                    <div class="font-bold text-sm text-cream">03. Donate Supplies / Support</div>
+                                    <div class="text-xs text-cream/70 mt-0.5">Contribute books, clothes, saplings, or 80G tax-exempt CSR support.</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-cream/15 text-xs text-cream/65">
+                            Direct inquiries: <a href="mailto:support@inamigosfoundation.org.in" class="text-marigold hover:underline font-semibold">support@inamigosfoundation.org.in</a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Functional Volunteer / Support Form -->
+                    <div class="lg:col-span-7 p-8 sm:p-10">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="font-serif font-bold text-2xl text-forest">Express Your Interest</h3>
+                            <span id="selected-role-badge" class="px-3 py-1 rounded-full bg-sand border border-forest/15 text-xs font-bold text-terracotta">
+                                Volunteer on Ground
+                            </span>
+                        </div>
+
+                        <form id="join-form" class="space-y-5">
+                            <input type="hidden" id="roleInput" name="role" value="Volunteer on Ground">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Full Name *</label>
+                                    <input type="text" id="name" required placeholder="e.g., Priya Sharma"
+                                           class="w-full px-4 py-3 rounded-xl bg-sand/50 border-2 border-forest/20 focus:border-forest focus:bg-cream outline-none transition text-sm">
+                                </div>
+                                <div>
+                                    <label for="mobile" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Mobile Number *</label>
+                                    <input type="tel" id="mobile" required inputmode="numeric" minlength="10" maxlength="15" placeholder="e.g., 9876543210"
+                                           class="w-full px-4 py-3 rounded-xl bg-sand/50 border-2 border-forest/20 focus:border-forest focus:bg-cream outline-none transition text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Email Address *</label>
+                                    <input type="email" id="email" required placeholder="you@example.com"
+                                           class="w-full px-4 py-3 rounded-xl bg-sand/50 border-2 border-forest/20 focus:border-forest focus:bg-cream outline-none transition text-sm">
+                                </div>
+                                <div>
+                                    <label for="city" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">City / State *</label>
+                                    <input type="text" id="city" required placeholder="e.g., Pune, Maharashtra"
+                                           class="w-full px-4 py-3 rounded-xl bg-sand/50 border-2 border-forest/20 focus:border-forest focus:bg-cream outline-none transition text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="preferredProject" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Preferred Project *</label>
+                                <select id="preferredProject" required
+                                        class="w-full px-4 py-3 rounded-xl bg-sand/50 border-2 border-forest/20 focus:border-forest focus:bg-cream outline-none transition text-sm">
+                                    <option value="">Choose an initiative...</option>
+                                    <option value="Project Sewa">Project Sewa (Food &amp; Clothing)</option>
+                                    <option value="Project BachpanShala">Project BachpanShala (Child Education)</option>
+                                    <option value="Project Jeev">Project Jeev (Stray Animal Care)</option>
+                                    <option value="Project Udaan">Project Udaan (Women Empowerment)</option>
+                                    <option value="Project Prakriti">Project Prakriti (Environment)</option>
+                                    <option value="Project Vikas">Project Vikas (Youth &amp; Internships)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Message (Optional)</label>
+                                <textarea id="message" rows="3" placeholder="Tell us how you'd like to help..."
+                                          class="w-full px-4 py-3 rounded-xl bg-sand/50 border-2 border-forest/20 focus:border-forest focus:bg-cream outline-none transition text-sm"></textarea>
+                            </div>
+
+                            <button id="join-submit-btn" type="submit" class="btn-3d-terracotta btn-shine w-full py-4 rounded-xl font-bold text-base cursor-pointer">
+                                Submit &amp; Join #InAmigos
+                            </button>
+                        </form>
+
+                        <!-- Instant Confirmation Card -->
+                        <div id="form-confirmation" class="hidden mt-6 p-5 rounded-2xl bg-forest text-cream border-2 border-marigold shadow-[6px_6px_0_#E8A838]">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-marigold text-forest flex items-center justify-center shrink-0 font-bold">
+                                    &#10003;
+                                </div>
+                                <div>
+                                    <h4 class="font-serif font-bold text-lg text-marigold">Welcome to InAmigos Foundation!</h4>
+                                    <p id="confirmation-text" class="text-sm text-cream/90 mt-1"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. DEEP FOREST GREEN FOOTER ==================== -->
+    <footer class="bg-forest text-cream/80 pt-16 pb-10 border-t-4 border-marigold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-cream/15">
+                <!-- Brand -->
+                <div class="md:col-span-5">
+                    <div class="font-serif font-bold text-2xl text-cream mb-3">InAmigos Foundation</div>
+                    <p class="text-sm text-cream/70 leading-relaxed max-w-sm mb-4">
+                        A registered Section 8 non-profit founded in September 2020 in Chhattisgarh, uniting youth and communities across 28 Indian states for lasting social impact.
+                    </p>
+                    <span class="inline-block px-3 py-1 rounded-full bg-forest-mid border border-marigold/40 text-xs font-bold text-marigold">
+                        #InAmigos &bull; Uniting Minds for Change
+                    </span>
+                </div>
+
+                <!-- Navigation -->
+                <div class="md:col-span-3">
+                    <h4 class="font-serif font-bold text-cream text-lg mb-4">Explore</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#about" class="hover:text-marigold transition-colors">About Us</a></li>
+                        <li><a href="#initiatives" class="hover:text-marigold transition-colors">Ongoing Projects</a></li>
+                        <li><a href="#impact" class="hover:text-marigold transition-colors">Social Impact</a></li>
+                        <li><a href="#stories" class="hover:text-marigold transition-colors">Field Stories</a></li>
+                        <li><a href="#join" class="hover:text-marigold transition-colors">Join / Volunteer</a></li>
+                    </ul>
+                </div>
+
+                <!-- Official Details -->
+                <div class="md:col-span-4">
+                    <h4 class="font-serif font-bold text-cream text-lg mb-4">Official Contact</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li>
+                            <span class="text-cream/50 block text-xs uppercase tracking-wider">Email</span>
+                            <a href="mailto:support@inamigosfoundation.org.in" class="text-cream hover:text-marigold transition-colors font-medium">
+                                support@inamigosfoundation.org.in
+                            </a>
+                        </li>
+                        <li>
+                            <span class="text-cream/50 block text-xs uppercase tracking-wider">Official Website</span>
+                            <a href="https://inamigosfoundation.org.in" target="_blank" rel="noopener noreferrer" class="text-marigold hover:underline font-medium">
+                                inamigosfoundation.org.in &rarr;
+                            </a>
+                        </li>
+                        <li class="pt-2 flex items-center gap-3">
+                            <a href="https://inamigosfoundation.org.in" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-forest-mid border border-cream/15 hover:border-marigold text-xs font-semibold text-cream transition">Instagram</a>
+                            <a href="https://inamigosfoundation.org.in" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-forest-mid border border-cream/15 hover:border-marigold text-xs font-semibold text-cream transition">LinkedIn</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/50">
+                <p>&copy; 2026 InAmigos Foundation. All rights reserved.</p>
+                <p>Section 8 Non-Profit &bull; Chhattisgarh, India</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 9. INTERACTIVE 3D PROJECT DETAIL MODAL ==================== -->
+    <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-forest-deep/80 backdrop-blur-sm" aria-hidden="true">
+        <div class="modal-3d-box relative w-full max-w-2xl bg-cream border-2 border-forest rounded-3xl shadow-[14px_14px_0_#D95B38] overflow-hidden">
+            <!-- Close Button -->
+            <button id="modal-close-btn" aria-label="Close modal" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-cream/95 border-2 border-forest text-forest hover:bg-terracotta hover:text-cream flex items-center justify-center font-bold transition cursor-pointer">
+                &#10005;
+            </button>
+
+            <!-- Modal Image -->
+            <div class="h-56 sm:h-64 w-full bg-forest relative overflow-hidden">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-forest/90 via-transparent to-transparent"></div>
+                <span id="modal-category" class="absolute bottom-4 left-6 px-3.5 py-1 rounded-full bg-marigold text-forest text-xs font-bold uppercase tracking-wider"></span>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 sm:p-8">
+                <h3 id="modal-title" class="font-serif font-bold text-2xl sm:text-3xl text-forest mb-3"></h3>
+                <p id="modal-desc" class="text-charcoal/80 text-sm sm:text-base leading-relaxed mb-5"></p>
+
+                <div class="bg-sand rounded-2xl p-4 border border-forest/15 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta block mb-1">Ground Impact &amp; Purpose</span>
+                    <p id="modal-impact" class="text-sm text-forest font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="modal-volunteer-btn" type="button" class="btn-3d-forest btn-shine flex-1 py-3.5 px-6 rounded-xl font-bold text-sm cursor-pointer">
+                        Volunteer for this Project
+                    </button>
+                    <button id="modal-dismiss-btn" type="button" class="px-6 py-3.5 rounded-xl border-2 border-forest/20 font-bold text-sm text-forest hover:bg-sand transition cursor-pointer">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VANILLA JS: 3D TILT, PARALLAX, COUNTERS & MODAL ==================== -->
+    
+<div id="progress" aria-hidden="true"></div>
+<script src="script.js"></script>
+</body>
+</html>
